@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanz Pizza - Indonesia Pizzeria</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .btn-outline:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #777;
+            font-size: 1.1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background:  no-repeat center center/cover;
+            height: 80vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-item-info {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-title h3 {
+            font-size: 1.3rem;
+        }
+
+        .menu-item-price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .menu-item-desc {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        /* Order Section */
+        .order-section {
+            background-color: #f9f9f9;
+        }
+
+        .order-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .order-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .pizza-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pizza-option {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .pizza-option.selected {
+            border-color: #e74c3c;
+            background-color: #fff0ee;
+        }
+
+        .pizza-option img {
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .order-summary {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-summary h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #e74c3c;
+        }
+
+        .footer-column p,
+        .footer-column li {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #e74c3c;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #e74c3c;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.3s;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Vanz Pizza</a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Indonesia Pizza</h1>
+            <p>Pizza lezat dengan bahan segar, topping melimpah, dan cita rasa otentik. Pesan online dengan mudah, nikmati pizza hangat langsung ke rumah Anda!</p>
+            <a href="#order" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sejarah</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Resep</h3>
+                    <p>Terinspirasi dari cita rasa Italia yang otentik, Vanz pizza hadir untuk membawa pengalaman kuliner terbaik ke meja Anda. Kami memadukan teknik tradisional dengan sentuhan modern, menghasilkan pizza dengan kualitas premium.
+Setiap pizza yang kami buat adalah dedikasi kami terhadap seni memasak, kelezatan, dan kebahagiaan yang tercipta saat berbagi makanan bersama orang terdekat.</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Traditional%20Italian%20pizzeria%20kitchen%20with%20wood-fired%20oven&id=8b4a0e2d-9968-4245-81e4-1cc2e74b6b34" alt="Traditional Italian pizzeria kitchen with wood-fired oven">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pilihan rasa</h2>
+                <p>kelezatan pizza berbagai rasa</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Margherita%20pizza%20with%20fresh%20basil%20and%20mozzarella&id=1c8f3e58-d8b5-400f-8af9-81fc09f98053" alt="Margherita pizza with fresh basil and mozzarella">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">
+                            <h3>Sosis Keju</h3>
+                            <span class="menu-item-price">23K</span>
+                        </div>
+                        <p class="menu-item-desc">Classic pizza with tomato sauce, fresh mozzarella, basil, and olive oil</p>
+                        <button class="btn btn-outline add-to-cart" data-name="Margherita" data-price="12.99">Add to Order</button>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Pepperoni%20pizza%20with%20crispy%20pepperoni%20and%20cheese&id=550c1a1e-eecd-4b61-bcf0-515d28d1591a" alt="Pepperoni pizza with crispy pepperoni and cheese">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">
+                            <h3>Pepperoni</h3>
+                            <span class="menu-item-price">25K</span>
+                        </div>
+                        <p class="menu-item-desc">Tomato sauce, mozzarella, and generous portions of spicy pepperoni</p>
+                        <button class="btn btn-outline add-to-cart" data-name="Pepperoni" data-price="14.99">Add to Order</button>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Vegetarian%20pizza%20with%20bell%20peppers,%20mushrooms,%20and%20olives&id=21c4d9b6-9e66-42bb-8530-333185d5382d" alt="Vegetarian pizza with bell peppers, mushrooms, and olives">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">
+                            <h3>Keju</h3>
+                            <span class="menu-item-price">25K</span>
+                        </div>
+                        <p class="menu-item-desc">Tomato sauce, mozzarella, mushrooms, bell peppers, onions, and olives</p>
+                        <button class="btn btn-outline add-to-cart" data-name="Vegetarian" data-price="15.99">Add to Order</button>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Quattro%20Formaggi%20pizza%20with%20four%20cheeses&id=d3d38b01-6613-462e-b3c6-bbef95c4317b" alt="Quattro Formaggi pizza with four cheeses">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-title">
+                            <h3>Keju Mozzarella</h3>
+                            <span class="menu-item-price">25K</span>
+                        </div>
+                        <p class="menu-item-desc">A blend of four cheeses: mozzarella, gorgonzola, parmesan, and ricotta</p>
+                        <button class="btn btn-outline add-to-cart" data-name="Quattro Formaggi" data-price="16.99">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <!-- <section id="order" class="order-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Order Online</h2>
+                <p>Fresh pizza delivered to your door</p>
+            </div>
+            
+            <div class="order-container">
+                <div class="order-form">
+                    <h3>Build Your Pizza</h3>
+                    
+                    <div class="pizza-options">
+                        <div class="pizza-option selected" data-size="medium" data-price="0">
+                            <img src="https://placeholder-image-service.onrender.com/image/150x150?prompt=Medium%20sized%20pizza&id=20d97529-6e40-4691-97ae-3b3d45ef15ee" alt="Medium sized pizza">
+                            <p>Medium</p>
+                            <p>12" - +$0</p>
+                        </div>
+                        <div class="pizza-option" data-size="large" data-price="3">
+                            <img src="https://placeholder-image-service.onrender.com/image/150x150?prompt=Large%20sized%20pizza&id=abb813be-f63a-400e-b065-59d725596ff1" alt="Large sized pizza">
+                            <p>Large</p>
+                            <p>16" - +$3</p>
+                        </div>
+                        <div class="pizza-option" data-size="x-large" data-price="5">
+                            <img src="https://placeholder-image-service.onrender.com/image/150x150?prompt=Extra%20large%20sized%20pizza&id=f3e4068c-e38a-4eac-9d7b-2f012cf9f45b" alt="Extra large sized pizza">
+                            <p>X-Large</p>
+                            <p>18" - +$5</p>
+                        </div>
+                    </div>
+                    
+                    <form id="order-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Delivery Address</label>
+                            <textarea id="address" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="instructions">Special Instructions</label>
+                            <textarea id="instructions" rows="3" placeholder="Any special requests?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Place Order</button>
+                    </form>
+                </div>
+                
+                <div class="order-summary">
+                    <h3>Your Order</h3>
+                    <div id="cart-items">
+                        <p class="empty-cart">Your cart is empty</p>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>We are looking forward to your order</p>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div>📍</div>
+                    <h3>Our Location</h3>
+                    <p>Jl. Panggulan No:37</p>
+                    <p>pengasinan sawangan depok</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div>⏰</div>
+                    <h3>Opening Hours</h3>
+                    <p>ready at all times</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div>📞</div>
+                    <h3>Phone</h3>
+                    <p>087-775-258-559</p>
+                    <p>Reservations & Takeout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Pizza Pure</h3>
+                    <p>dibuat dengan bahan bahan yang sangat segar</p>
+                    <div class="social-links">
+                        <a href="#"><span>f</span></a>
+                        <a href="#"><span>t</span></a>
+                        <a href="#"><span>i</span></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Sangaji. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Pizza size selection
+        const pizzaOptions = document.querySelectorAll('.pizza-option');
+        let selectedSize = 'medium';
+        let sizePrice = 0;
+        
+        pizzaOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                pizzaOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedSize = option.getAttribute('data-size');
+                sizePrice = parseFloat(option.getAttribute('data-price'));
+                updateCartTotal();
+            });
+        });
+        
+        // Cart functionality
+        let cart = [];
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const basePrice = parseFloat(button.getAttribute('data-price'));
+                const price = basePrice + sizePrice;
+                
+                // Check if item already in cart
+                const existingItemIndex = cart.findIndex(item => item.name === name && item.size === selectedSize);
+                
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity++;
+                } else {
+                    cart.push({
+                        name,
+                        size: selectedSize,
+                        price,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+            });
+        });
+        
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const emptyCart = cartItems.querySelector('.empty-cart');
+            
+            if (cart.length === 0) {
+                if (!emptyCart) {
+                    cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                }
+            } else {
+                cartItems.innerHTML = '';
+                cart.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('summary-item');
+                    itemElement.innerHTML = `
+                        <div>
+                            <p>${item.name} (${item.size})</p>
+                            <button class="remove-item" data-index="${index}">Remove</button>
+                        </div>
+                        <div>
+                            <p>${item.quantity} x $${item.price.toFixed(2)}</p>
+                        </div>
+                    `;
+                    cartItems.appendChild(itemElement);
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.remove-item').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const index = parseInt(e.target.getAttribute('data-index'));
+                        cart.splice(index, 1);
+                        updateCart();
+                    });
+                });
+            }
+            
+            updateCartTotal();
+        }
+        
+        function updateCartTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Form submission
+        document.getElementById('order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Please add at least one pizza to your order');
+                return;
+            }
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            
+            alert(`Thank you for your order, ${name}! Your pizza will be delivered to ${address}. We'll call you at ${phone} when it's on the way.`);
+            
+            // Reset form and cart
+            document.getElementById('order-form').reset();
+            cart = [];
+            updateCart();
+            
+            // Reset pizza size selection
+            pizzaOptions.forEach(opt => opt.classList.remove('selected'));
+            document.querySelector('[data-size="medium"]').classList.add('selected');
+            selectedSize = 'medium';
+            sizePrice = 0;
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
